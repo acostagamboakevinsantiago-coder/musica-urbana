@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <title>Kris R - Página Oficial</title>
+    <link rel="stylesheet" href="stylex.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <center>
+        <h1>KRIS R</h1>
+    </center>
+
+    <!-- Slider -->
+    <div class="slider"> 
+        <div class="slides">
+            <div class="slide"><img src="IMAGENES/Kris r.JPG"></div>
+            <div class="slide"><img src="IMAGENES/kris r 4.JPG"></div>
+            <div class="slide"><img src="IMAGENES/KRIS R.JPG"></div>
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+
+    <!-- Menú -->
+    <nav class="menu">
+        <center><h1>INFORMACIÓN</h1></center>
+        <ul>
+            <li><a href="Feid.html">Feid</a></li>
+            <li><a href="Kris.html">Kris R</a></li>
+            <li><a href="Reproductor.html.htm">Reproductor</a></li>
+             <li><a href="contactenos4">contactenos</a></li>
+            <li><a href="#" target="_blank">YouTube</a></li>
+        </ul>
+    </nav>
+
+    <marquee>Bienvenidos al mundo de Kris R 🔥</marquee>
+
+    <main class="contenido">
+
+        <section id="inicio">
+            <center><h2>¿Quién es Kris R?</h2></center>
+            <p>Kris R es un artista colombiano de música urbana que ha ganado reconocimiento por su estilo fresco dentro del reguetón y el trap. Su música conecta con la nueva generación y ha ido creciendo rápidamente en popularidad.</p>
+        </section>
+
+        <section id="musica">
+            <center><h2>Sus éxitos</h2></center>
+            <ul>
+                <li>Los De Siempre</li>
+                <li>En Alta</li>
+                <li>Flow Callejero</li>
+            </ul>
+        </section>
+
+        <section id="tabla">
+            <center><h2>Canciones populares</h2></center>
+            <table border="1" align="center">
+                <tr>
+                    <th>Canción</th>
+                    <th>Año</th>
+                    <th>Género</th>
+                    <th>Colaboración</th>
+                </tr>
+                <tr>
+                    <td>En Alta</td>
+                    <td>2023</td>
+                    <td>Urbano</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>Los De Siempre</td>
+                    <td>2024</td>
+                    <td>Trap</td>
+                    <td>-</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- MERCH -->
+        <section id="merch">
+            <center><h2>Merch Oficial</h2></center>
+
+            <div class="productos">
+
+                <div class="producto">
+                    <img src="imagenes/gorra_kris.jpg">
+                    <h3>Gorra Kris R</h3>
+                    <p>$70.000</p>
+                    <button>Comprar</button>
+                </div>
+
+                <div class="producto">
+                    <img src="imagenes/camiseta_kris.jpg">
+                    <h3>Camiseta Urbana</h3>
+                    <p>$55.000</p>
+                    <button>Comprar</button>
+                </div>
+
+                <div class="producto">
+                    <img src="imagenes/hoodie_kris.jpg">
+                    <h3>Hoodie Street</h3>
+                    <p>$110.000</p>
+                    <button>Comprar</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONCIERTOS -->
+        <section id="conciertos">
+            <center><h2>Próximos Conciertos</h2></center>
+
+            <table border="1" align="center">
+                <tr>
+                    <th>Ciudad</th>
+                    <th>Fecha</th>
+                    <th>Lugar</th>
+                </tr>
+
+                <tr>
+                    <td>Bogotá</td>
+                    <td>12 Julio 2026</td>
+                    <td>Royal Center</td>
+                </tr>
+
+                <tr>
+                    <td>Medellín</td>
+                    <td>25 Julio 2026</td>
+                    <td>La Macarena</td>
+                </tr>
+
+                <tr>
+                    <td>Cali</td>
+                    <td>8 Agosto 2026</td>
+                    <td>Coliseo El Pueblo</td>
+                </tr>
+            </table>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <center><p>Página dedicada a Kris R</p></center>
+    </footer>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+let index = 0;
+const slides = document.querySelector(".slides");
+const total = document.querySelectorAll(".slide").length;
+
+document.querySelector(".next").onclick = function () {
+    index = (index + 1) % total;
+    actualizar();
+}
+
+document.querySelector(".prev").onclick = function () {
+    index = (index - 1 + total) % total;
+    actualizar();
+}
+
+function actualizar(){
+    slides.style.transform = "translateX(-" + index * 100 + "%)";
+}
+</script>
+
+</body>
+</html>

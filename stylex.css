@@ -1,0 +1,171 @@
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #1a0000; /* rojo oscuro */
+    color: white;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    width: 100%;
+}
+
+/* ENCABEZADO */
+h1{
+    color: #ff1a1a; /* rojo neón */
+}
+
+/* MENU */
+.menu{
+    background: #4d0000;
+    padding: 15px;
+}
+.menu ul{
+    list-style: none;
+    text-align: center;
+    padding: 0;
+}
+.menu li{
+    display: inline;
+    margin: 15px;
+}
+.menu a{
+    color: #ff9999;
+    text-decoration: none;
+    font-weight: bold;
+}
+.menu a:hover{
+    color: #ff1a1a;
+}
+
+/* SLIDER */
+.slider{
+    position:relative;
+    max-width:1600px;
+    margin:auto;
+    overflow:hidden;
+}
+
+.slides{
+    display:flex;
+    transition:transform 0.5s ease;
+}
+
+.slide{
+    min-width:100%;
+}
+.slide img{
+    width:100%;
+    display:block;
+}
+
+/* BOTONES SLIDER */
+.prev, .next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:#00000080;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    font-size:20px;
+}
+
+.prev{ left:10px; }
+.next{ right:10px; }
+
+.prev:hover, .next:hover{
+    background: #ff1a1a;
+    color: black;
+}
+
+/* SECCIONES */
+section{
+    padding: 20px;
+}
+
+/* GALERIA */
+.galeria{
+    text-align: center;
+}
+.galeria img{
+    width: 30%;
+    margin: 10px;
+    border-radius: 10px;
+    border: 2px solid #ff1a1a;
+}
+
+/* TABLAS */
+table{
+    width: 80%;
+    margin: auto;
+    border-collapse: collapse;
+}
+th{
+    background: #ff1a1a;
+    color: black;
+}
+td, th{
+    padding: 10px;
+    border: 1px solid #4d0000;
+}
+
+/* LATERAL */
+.lateral{
+    background: #4d0000;
+    padding: 15px;
+    margin: 20px;
+}
+
+/* FOOTER */
+footer{
+    background: #1a0000;
+    text-align: center;
+    padding: 15px;
+    color: #ff8080;
+}
+
+/* MERCH */
+.productos{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.producto{
+    border: 1px solid #4d0000;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    transition: transform 0.3s;
+    background: #4d0000;
+}
+
+.producto:hover{
+    transform: scale(1.05);
+}
+
+.producto img{
+    width: 100%;
+    border-radius: 10px;
+}
+
+.producto button{
+    background: #ff1a1a;
+    color: black;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.producto button:hover{
+    background: white;
+}
+
+/* MARQUEE */
+marquee{
+    color: #ff1a1a;
+    font-weight: bold;
+}

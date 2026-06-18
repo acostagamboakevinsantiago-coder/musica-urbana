@@ -1,0 +1,178 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Reproductor JS</title>
+    <style>
+        /* CSS: El diseño del reproductor */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1db954, #191414);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .player-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 { margin-bottom: 5px; color: #333; }
+        p { color: #777; margin-top: 0; }
+
+        .progress-bar {
+            background: #eee;
+            border-radius: 10px;
+            height: 8px;
+            width: 100%;
+            margin: 20px 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: #1db954;
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.1); color: #1db954; }
+
+        .play-btn {
+            background: #1db954;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .play-btn:hover { background: #1ed760; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="player-container">
+        <h2 id="title">Cargando...</h2>
+        <p id="artist">Artista</p>
+
+        <audio id="audio"></audio>
+
+        <div class="progress-bar" id="progress-container">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="controls">
+            <button id="prev">|◀</button>
+            <button id="play-btn" class="play-btn">▶</button>
+            <button id="next">▶|</button>
+        </div>
+    </div>
+    <script>
+
+        /* JavaScript: La lógica del reproductor */
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('play-btn');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const title = document.getElementById('title');
+        const artist = document.getElementById('artist');
+        const progressFill = document.getElementById('progress-fill');
+        const progressContainer = document.getElementById('progress-container');
+
+        // Lista de canciones (cambia los nombres de los archivos por los que tengas)
+        const playlist = [
+            { name: "Canción 1", author: "FEID", src: "FEID.mp3" },
+            { name: "Canción 2", author: "FEID", src: "FEID 2.mp3" }
+        ];
+
+        let songIndex = 0;
+
+        function loadSong(song) {
+            title.innerText = song.name;
+            artist.innerText = song.author;
+            audio.src = song.src;
+        }
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerText = "⏸";
+            } else {
+                audio.pause();
+                playBtn.innerText = "▶";
+            }
+        }
+
+        function updateProgress(e) {
+            const { duration, currentTime } = e.srcElement;
+            if (duration) {
+                const percent = (currentTime / duration) * 100;
+                progressFill.style.width = `${percent}%`;
+            }
+        }
+
+        function setProgress(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        // Eventos
+        playBtn.addEventListener('click', togglePlay);
+        
+        prevBtn.addEventListener('click', () => {
+            songIndex = (songIndex - 1 + playlist.length) % playlist.length;
+            loadSong(playlist[songIndex]);
+            audio.play();
+            playBtn.innerText = "⏸";
+        });
+
+        nextBtn.addEventListener('click', () => {
+            songIndex = (songIndex + 1) % playlist.length;
+            loadSong(playlist[songIndex]);
+            audio.play();
+            playBtn.innerText = "⏸";
+        });
+
+        audio.addEventListener('timeupdate', updateProgress);
+        progressContainer.addEventListener('click', setProgress);
+        
+        // Auto-siguiente cuando termina la canción
+        audio.addEventListener('ended', () => nextBtn.click());
+
+        // Cargar primera canción al iniciar
+        loadSong(playlist[songIndex]);
+
+    </script>
+</body>
+</html>
